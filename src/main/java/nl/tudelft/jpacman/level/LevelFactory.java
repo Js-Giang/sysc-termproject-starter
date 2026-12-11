@@ -30,7 +30,7 @@ public class LevelFactory {
     /**
      * The default value of a pellet.
      */
-    private static final int PELLET_VALUE = 10;
+    private static final int PELLET_VALUE = 20;
 
     /**
      * The sprite store that provides sprites for units.
