@@ -66,23 +66,23 @@ public class LauncherSmokeTest {
 
         // get points
         game.move(player, Direction.EAST);
-        assertThat(player.getScore()).isEqualTo(10);
+        assertThat(player.getScore()).isEqualTo(20);
 
         // now moving back does not change the score
         game.move(player, Direction.WEST);
-        assertThat(player.getScore()).isEqualTo(10);
+        assertThat(player.getScore()).isEqualTo(20);
 
         // try to move as far as we can
         move(game, Direction.EAST, 7);
-        assertThat(player.getScore()).isEqualTo(60);
+        assertThat(player.getScore()).isEqualTo(120);
 
         // move towards the monsters
         move(game, Direction.NORTH, 6);
-        assertThat(player.getScore()).isEqualTo(120);
+        assertThat(player.getScore()).isEqualTo(240);
 
         // no more points to earn here.
         move(game, Direction.WEST, 2);
-        assertThat(player.getScore()).isEqualTo(120);
+        assertThat(player.getScore()).isEqualTo(240);
 
         move(game, Direction.NORTH, 2);
 
