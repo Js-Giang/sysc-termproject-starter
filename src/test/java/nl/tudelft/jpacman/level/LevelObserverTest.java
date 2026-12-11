@@ -24,7 +24,11 @@ class LevelObserverTest {
     private Level.LevelObserver observer;
 
     private void setupLevel(String... map) {
+        setupUnstartedLevel(map);
+        level.start();
+    }
 
+    private void setupUnstartedLevel(String... map) {
         PacManSprites sprites = new PacManSprites();
 
         GhostFactory ghostFactory = new GhostFactory(sprites);
@@ -48,7 +52,6 @@ class LevelObserverTest {
 
         level.registerPlayer(player);
         level.addObserver(observer);
-        level.start();
     }
 
     @AfterEach
@@ -116,6 +119,22 @@ class LevelObserverTest {
         assertSame(initialSquare, player.getSquare());
         assertEquals(Direction.NORTH, player.getDirection());
 
+        verifyZeroInteractions(observer);
+    }
+
+    @Test
+    void moveBeforeStartingDoesNotMovePlayerOrNotifyObserver() {
+        setupUnstartedLevel(
+            "#######",
+            "#P.   #",
+            "#######"
+        );
+
+        Square initialSquare = player.getSquare();
+
+        level.move(player, Direction.EAST);
+
+        assertEquals(initialSquare, player.getSquare());
         verifyZeroInteractions(observer);
     }
 

@@ -92,6 +92,24 @@ class LevelTest {
     }
 
     /**
+     * Verifies starting an active level does not notify observers again.
+     */
+    @Test
+    void startActiveLevelDoesNotNotifyObserversAgain() {
+        Level levelWithoutNpcs = new Level(board, Lists.newArrayList(),
+            Lists.newArrayList(square1, square2), collisions);
+        Level.LevelObserver observer = mock(Level.LevelObserver.class);
+        levelWithoutNpcs.addObserver(observer);
+
+        levelWithoutNpcs.start();
+        levelWithoutNpcs.start();
+
+        assertThat(levelWithoutNpcs.isInProgress()).isTrue();
+        verify(observer, times(1)).levelLost();
+        verify(observer, times(1)).levelWon();
+    }
+
+    /**
      * Validates the state of the level when it is started then stopped.
      */
     @Test
